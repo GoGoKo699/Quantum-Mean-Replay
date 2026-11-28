@@ -1,0 +1,18 @@
+{
+  "README.md": [
+    "Run the replay estimator"
+  ],
+  "science/replay-algorithm.md": [
+    "2.1 Local Grover preparation",
+    "5. Apply the estimator to the rare-event phase"
+  ],
+  "science/phase-transduction.md": [
+    "2. The instrument identity"
+  ],
+  "science/resources-and-robustness.md": [
+    "Explicit cost ledger"
+  ],
+  "learning/walkthrough.md": [
+    "3. A complete example at a marked probability of one quarter"
+  ]
+}
