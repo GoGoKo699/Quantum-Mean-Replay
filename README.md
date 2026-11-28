@@ -33,6 +33,14 @@ The theorem assumes $`0\lt p_0\le1/16`$, $`0<\epsilon\le p_0/64`$, exact inverse
 
 The mechanism uses an established gearbox/repeat-until-success circuit. On success it adds a useful probe phase; on failure a known Pauli correction restores the probe. Each attempt can therefore use a different source. The new resource statement combines this composition with local amplitude amplification, robust multiscale inference and matching adaptive-query lower bounds. [Attribution and closest comparison](references/related-work.md).
 
+## Run the replay estimator
+
+1. **Prepare and reverse each source within its window.** Choose the [local amplification length](science/replay-algorithm.md#2-choose-an-amplification-length-that-fits-every-replay-budget) from the known probability scale and replay cap. Start the entire sampler workspace at zero and run the locally amplified preparation. Apply the [known marking-controlled probe phase](science/phase-transduction.md#2-the-instrument-identity), then run the exact matching inverse of the amplified preparation before the window closes.
+2. **Measure the workspace and retain the probe.** Measure every workspace qubit in the computational basis. Count an all-zero result as an accepted probe rotation. For any other result apply Pauli Z to the probe and move to a fresh source. Keep the probe coherent across attempts and charge every forward and inverse call, including calls on failed attempts.
+3. **Read and unwrap the phase.** Prepare a fresh plus-state probe for each Ramsey shot and collect the prescribed power-of-two numbers of accepted rotations. Measure Pauli X and minus Y on separate shots, unwrap the phases from coarse to fine, and use the [clipping and inverse phase map](science/replay-algorithm.md#5-apply-the-estimator-to-the-rare-event-phase) to return the mean estimate. Stop with failure if the finite attempt cap is exhausted.
+
+This schedule uses at least two calls per source. With one call per source, prepare, measure the marked flag and average. The [cost ledger](science/resources-and-robustness.md#explicit-cost-ledger) accounts for the matched sampler circuits, known gates, memory and coherence across windows.
+
 ## Joint result: confidence across every refinement
 
 For zero drift and $`m\ge2`$, put
